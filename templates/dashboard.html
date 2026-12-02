@@ -1,0 +1,377 @@
+{% extends "base.html" %} {% block title %}Centro de Control | THERMOGUARD AI{% endblock %} {% block heading %}Centro de control{% endblock %} {% block content %}
+
+<!-- =====================================================
+     CABECERA EJECUTIVA
+===================================================== -->
+<section class="welcome-row">
+
+    <div class="welcome-content">
+        <span class="section-eyebrow">
+            THERMOGUARD AI / INTELLIGENCE CENTER
+        </span>
+
+        <h1>Centro de supervisión térmica</h1>
+
+        <p>
+            Plataforma centralizada para supervisar temperaturas, identificar condiciones críticas y analizar el comportamiento térmico de tus instalaciones.
+        </p>
+
+        <div class="dashboard-meta">
+            <span class="status-dot"></span>
+            <span>Plataforma de monitoreo</span>
+            <span class="meta-divider">/</span>
+            <span>Panel ejecutivo</span>
+        </div>
+    </div>
+
+    <div class="dashboard-actions">
+        <a class="btn secondary" href="{{ url_for('export_csv') }}">
+            <span>↓</span> Exportar CSV
+        </a>
+
+        <a class="btn secondary" href="{{ url_for('export_excel') }}">
+            <span>▤</span> Informe ejecutivo
+        </a>
+
+        <a class="btn primary" href="{{ url_for('monitor') }}">
+            <span>＋</span> Nueva medición
+        </a>
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     INDICADORES PRINCIPALES
+===================================================== -->
+<section class="kpi-grid">
+
+    <article class="kpi">
+        <div class="kpi-top">
+            <span>TEMPERATURA PROMEDIO</span>
+            <span class="kpi-indicator">01</span>
+        </div>
+
+        <div class="kpi-value">
+            {{ stats.average }}
+            <small>°C</small>
+        </div>
+
+        <div class="kpi-foot">
+            Promedio de las últimas 200 lecturas
+        </div>
+
+        <div class="kpi-accent"></div>
+    </article>
+
+
+    <article class="kpi">
+        <div class="kpi-top">
+            <span>TEMPERATURA MÁXIMA</span>
+            <span class="kpi-indicator">02</span>
+        </div>
+
+        <div class="kpi-value">
+            {{ stats.max }}
+            <small>°C</small>
+        </div>
+
+        <div class="kpi-foot">
+            Máximo valor del histórico registrado
+        </div>
+
+        <div class="kpi-accent"></div>
+    </article>
+
+
+    <article class="kpi">
+        <div class="kpi-top">
+            <span>VALORES INUSUALES</span>
+            <span class="kpi-indicator">03</span>
+        </div>
+
+        <div class="kpi-value">
+            {{ stats.anomalies }}
+        </div>
+
+        <div class="kpi-foot">
+            Registros identificados por análisis estadístico
+        </div>
+
+        <div class="kpi-accent"></div>
+    </article>
+
+
+    <article class="kpi">
+        <div class="kpi-top">
+            <span>UMBRAL DE REFERENCIA</span>
+            <span class="kpi-indicator">04</span>
+        </div>
+
+        <div class="kpi-value">
+            {{ limit }}
+            <small>°C</small>
+        </div>
+
+        <div class="kpi-foot">
+            Límite térmico configurado en el sistema
+        </div>
+
+        <div class="kpi-accent"></div>
+    </article>
+
+</section>
+
+
+<!-- =====================================================
+     ANÁLISIS Y PRONÓSTICO
+===================================================== -->
+<section class="content-grid">
+
+    <!-- GRÁFICO PRINCIPAL -->
+    <article class="panel wide">
+
+        <div class="panel-head">
+
+            <div>
+                <span class="section-eyebrow">
+                    ANÁLISIS HISTÓRICO
+                </span>
+
+                <h2>Comportamiento de temperatura</h2>
+
+                <p>
+                    Evolución térmica según las mediciones registradas.
+                </p>
+            </div>
+
+            <span class="tag">DATOS HISTÓRICOS</span>
+
+        </div>
+
+        <div class="chart-wrap">
+            <canvas id="mainChart"></canvas>
+        </div>
+
+        <div class="chart-footer">
+            <span>
+                <span class="chart-legend-dot"></span> Temperatura registrada
+            </span>
+
+            <span class="muted">
+                Fuente: base de datos THERMOGUARD AI
+            </span>
+        </div>
+
+    </article>
+
+
+    <!-- PRONÓSTICO -->
+    <article class="panel forecast-panel">
+
+        <div class="panel-head">
+            <div>
+                <span class="section-eyebrow">
+                    INTELIGENCIA ANALÍTICA
+                </span>
+
+                <h2>Proyección térmica</h2>
+
+                <p>
+                    Estimación estadística de comportamiento.
+                </p>
+            </div>
+        </div>
+
+        <div class="forecast-content">
+
+            <span class="forecast-label">
+                TEMPERATURA ESTIMADA
+            </span>
+
+            <div class="forecast-number">
+                {{ stats.forecast }}
+                <small>°C</small>
+            </div>
+
+            <div class="forecast-description">
+                Proyección aproximada para las próximas cinco lecturas.
+            </div>
+
+        </div>
+
+        <div class="forecast-divider"></div>
+
+        <div class="trend-line">
+            <span>Tendencia por lectura</span>
+            <b>{{ stats.trend }} °C</b>
+        </div>
+
+        <div class="forecast-note">
+            <span class="forecast-note-icon">i</span>
+
+            <p>
+                Resultado basado en una tendencia lineal exploratoria. Es una referencia analítica y no una predicción certificada.
+            </p>
+        </div>
+
+        <a class="text-link" href="{{ url_for('analytics') }}">
+            Explorar análisis completo →
+        </a>
+
+    </article>
+
+</section>
+
+
+<!-- =====================================================
+     REGISTRO DE ACTIVIDAD
+===================================================== -->
+<section class="panel history-panel">
+
+    <div class="panel-head history-header">
+
+        <div>
+            <span class="section-eyebrow">
+                TRAZABILIDAD OPERACIONAL
+            </span>
+
+            <h2>Registro de mediciones recientes</h2>
+
+            <p>
+                Seguimiento de las últimas lecturas recibidas por el sistema.
+            </p>
+        </div>
+
+        <a class="text-link" href="{{ url_for('monitor') }}">
+            Ver monitoreo completo →
+        </a>
+
+    </div>
+
+
+    <div class="table-scroll">
+
+        <table class="professional-table">
+
+            <thead>
+                <tr>
+                    <th>ZONA OPERATIVA</th>
+                    <th>TEMPERATURA</th>
+                    <th>CONDICIÓN</th>
+                    <th>ORIGEN DEL DATO</th>
+                    <th>FECHA Y HORA</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for r in rows %} {% set condition = classify(r.temperature) %}
+
+                <tr>
+
+                    <td>
+                        <div class="table-primary">
+                            {{ r.zone }}
+                        </div>
+
+                        <span class="table-secondary">
+                            Registro térmico
+                        </span>
+                    </td>
+
+                    <td>
+                        <strong class="temperature-value">
+                            {{ "%.1f"|format(r.temperature) }} °C
+                        </strong>
+                    </td>
+
+                    <td>
+                        <span class="state {{ condition|lower }}">
+                            <span class="state-dot"></span> {{ condition }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="source-label">
+                            {{ r.source }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="date-value">
+                            {{ r.created_at.replace('T', ' ') }}
+                        </span>
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="5" class="empty-state">
+                        <strong>Sin registros disponibles</strong>
+                        <p>
+                            Cuando se reciban nuevas mediciones, aparecerán en esta sección.
+                        </p>
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <div class="table-footer">
+
+        <span>
+            Datos almacenados y procesados por THERMOGUARD AI.
+        </span>
+
+        <a href="{{ url_for('alerts') }}" class="text-link">
+            Centro de alertas →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     IDENTIDAD Y ESTADO DE LA PLATAFORMA
+===================================================== -->
+<section class="system-information">
+
+    <div class="system-information-content">
+
+        <span class="section-eyebrow">
+            PLATAFORMA DE INTELIGENCIA TÉRMICA
+        </span>
+
+        <h2>THERMOGUARD AI</h2>
+
+        <p>
+            Sistema de supervisión térmica que integra adquisición de datos, almacenamiento estructurado, análisis estadístico, identificación de condiciones de riesgo y generación de informes para apoyar la toma de decisiones operacionales.
+        </p>
+
+        <div class="system-capabilities">
+            <span>Monitoreo</span>
+            <span>Análisis de datos</span>
+            <span>Alertas térmicas</span>
+            <span>Informes ejecutivos</span>
+        </div>
+
+    </div>
+
+    <div class="system-information-status">
+        <span class="status-dot"></span>
+        <span>Sistema disponible</span>
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,32 @@
+﻿"sep=;"
+ID;Fecha y hora;Zona de monitoreo;Temperatura (°C);Humedad (%);Estado de temperatura;Origen del registro
+1;01/12/2026 17:40:59;Recepción;23,20;55,00;PRECAUCIÓN;Demo
+2;01/12/2026 17:52:59;Almacenamiento;24,10;56,00;PRECAUCIÓN;Demo
+3;01/12/2026 18:04:59;Despacho;22,80;57,00;NORMAL;Demo
+4;01/12/2026 18:16:59;Recepción;24,70;58,00;PRECAUCIÓN;Demo
+5;01/12/2026 18:28:59;Almacenamiento;25,40;59,00;ALERTA;Demo
+6;01/12/2026 18:40:59;Despacho;23,50;60,00;PRECAUCIÓN;Demo
+7;01/12/2026 18:54:19;Almacenamiento;23,40;45,20;PRECAUCIÓN;Manual
+8;01/12/2026 18:54:21;Almacenamiento;25,40;45,70;ALERTA;Manual
+9;01/12/2026 18:54:35;Almacenamiento;25,10;66,10;ALERTA;Manual
+10;01/12/2026 18:54:50;Almacenamiento;50,50;66,10;CRÍTICA;Manual
+11;01/12/2026 18:56:15;Almacenamiento;21,60;65,20;NORMAL;Manual
+12;01/12/2026 18:56:16;Almacenamiento;23,00;58,30;PRECAUCIÓN;Manual
+13;01/12/2026 18:56:17;Almacenamiento;22,80;65,40;NORMAL;Manual
+14;01/12/2026 18:56:23;Almacenamiento;27,90;61,00;ALERTA;Manual
+15;01/12/2026 18:56:28;Almacenamiento;21,20;52,70;NORMAL;Manual
+16;01/12/2026 18:56:33;Almacenamiento;22,60;61,10;NORMAL;Manual
+17;01/12/2026 18:56:38;Almacenamiento;25,00;59,40;ALERTA;Manual
+18;01/12/2026 18:56:43;Almacenamiento;26,80;68,50;ALERTA;Manual
+19;01/12/2026 18:56:48;Almacenamiento;26,90;53,30;ALERTA;Manual
+20;01/12/2026 18:56:53;Almacenamiento;27,30;46,50;ALERTA;Manual
+21;01/12/2026 18:56:58;Almacenamiento;21,40;56,90;NORMAL;Manual
+22;01/12/2026 18:57:03;Almacenamiento;21,90;49,00;NORMAL;Manual
+23;01/12/2026 18:57:11;Recepción;24,80;48,50;PRECAUCIÓN;Manual
+24;01/12/2026 18:57:12;Recepción;27,30;67,10;ALERTA;Manual
+25;01/12/2026 18:57:16;Recepción;22,30;47,20;NORMAL;Manual
+26;01/12/2026 18:57:29;Almacenamiento;50,50;47,20;CRÍTICA;Manual
+27;01/12/2026 20:21:03;Recepción;25,50;55,00;ALERTA;Manual
+28;01/12/2026 20:21:29;Recepción;10,00;5,00;NORMAL;Manual
+29;01/12/2026 21:51:57;Despacho;55,10;60,00;CRÍTICA;Manual
+30;01/12/2026 21:52:04;Recepción;21,90;65,10;NORMAL;Manual

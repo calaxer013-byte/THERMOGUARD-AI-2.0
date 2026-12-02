@@ -1,0 +1,62 @@
+{
+    "project": "THERMOGUARD AI 2.0",
+    "model_name": "thermoguard_multiclass",
+    "model_version": "2.0.0",
+    "framework": "TensorFlow Lite",
+    "classes": [
+        "NORMAL",
+        "PRECAUCIÓN",
+        "ALERTA",
+        "CRÍTICA"
+    ],
+    "features": [
+        "temperature",
+        "humidity",
+        "zone_recepcion",
+        "zone_almacenamiento",
+        "zone_despacho",
+        "hour_sin",
+        "hour_cos",
+        "previous_temperature",
+        "temperature_variation",
+        "recent_mean_3",
+        "recent_std_3"
+    ],
+    "input_shape": [
+        1,
+        11
+    ],
+    "output_shape": [
+        1,
+        4
+    ],
+    "input_dtype": "float32",
+    "output_dtype": "float32",
+    "normalization": "Incluida en el modelo",
+    "data_origin": "SIMULADO",
+    "training_records": 25200,
+    "validation_records": 5400,
+    "test_records": 5400,
+    "simulation_config": {
+        "temperature_reference": [
+            20.0,
+            24.0,
+            28.0
+        ],
+        "humidity_reference": 55.0,
+        "humidity_scale": 40.0,
+        "variation_scale": 2.0
+    },
+    "metrics": {
+        "accuracy": 0.9798148148148148,
+        "precision_macro": 0.9697760165707752,
+        "recall_macro": 0.970646075188656,
+        "f1_macro": 0.9701988884287276
+    },
+    "created_at": "2026-12-02T02:22:09.624640",
+    "limitations": [
+        "Entrenamiento inicial con datos sintéticos",
+        "No constituye validación farmacéutica",
+        "Requiere mediciones reales etiquetadas para evaluación operativa"
+    ]
+}

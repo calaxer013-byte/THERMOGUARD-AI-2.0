@@ -1,0 +1,1 @@
+Coloca aquí capturas de pantalla de pruebas, gráficos y demostración del proyecto.

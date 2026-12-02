@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Monitoreo | THERMOGUARD AI{% endblock %}{% block heading %}Monitoreo ambiental{% endblock %}
+{% block content %}
+<section class="welcome-row"><div><h1>Centro de monitoreo</h1><p>Registra, simula y supervisa las zonas del almacén.</p></div><span class="live-pill"><i></i> DATOS LOCALES</span></section>
+<div class="content-grid">
+ <section class="panel wide"><div class="panel-head"><div><h2>Registrar medición</h2><p>Ingresa datos manuales o activa el simulador demostrativo.</p></div><span class="tag">CAPTURA</span></div>
+ <form id="readingForm" class="form-grid"><div><label>Zona de monitoreo</label><select id="zone">{% for z in zones %}<option>{{ z }}</option>{% endfor %}</select></div><div><label>Temperatura (°C)</label><input id="temperature" type="number" step="0.1" min="-50" max="100" placeholder="Ej. 24.5" required></div><div><label>Humedad (%)</label><input id="humidity" type="number" step="0.1" min="0" max="100" value="55"></div><div class="form-action"><button class="btn primary" type="submit">Guardar lectura →</button></div></form>
+ <div id="formMessage" class="inline-message"></div><div class="simulator"><div><b>Simulador de sensores</b><p>Genera lecturas ficticias para pruebas académicas.</p></div><button id="simulateBtn" class="btn secondary" type="button">▶ Simular lectura</button><button id="autoBtn" class="btn ghost" type="button">Activar automático</button></div>
+ </section>
+ <section class="panel"><div class="panel-head"><div><h2>Estado por zona</h2><p>Última lectura disponible</p></div></div><div id="zoneStatus" class="zone-list"><div class="muted">Cargando estado...</div></div></section>
+</div>
+<section class="panel"><div class="panel-head"><div><h2>Curva de monitoreo</h2><p>Temperatura por zona seleccionada</p></div><select id="chartZone" class="compact-select">{% for z in zones %}<option>{{ z }}</option>{% endfor %}</select></div><div class="chart-wrap tall"><canvas id="monitorChart"></canvas></div></section>
+{% endblock %}
+{% block scripts %}<script>initMonitor();</script>{% endblock %}

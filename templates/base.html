@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="theme-color" content="#101d33">
+
+    <meta name="description" content="THERMOGUARD AI - Sistema inteligente de monitoreo de temperatura y humedad.">
+
+    <title>
+        {% block title %}THERMOGUARD AI{% endblock %}
+    </title>
+
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Estilos principales -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+
+<body>
+
+    <div class="app-shell">
+
+        <!-- ================================================= -->
+        <!-- BARRA LATERAL -->
+        <!-- ================================================= -->
+
+        <aside class="sidebar">
+
+            <!-- Identidad del sistema -->
+
+            <a class="brand" href="{{ url_for('dashboard') }}">
+
+                <span class="brand-mark">
+                TG
+            </span>
+
+                <span>
+                THERMOGUARD
+
+                <small>
+                    AI PLATFORM
+                </small>
+
+            </span>
+
+            </a>
+
+
+            <!-- MENÚ PRINCIPAL -->
+
+            <div class="side-label">
+                WORKSPACE
+            </div>
+
+            <nav aria-label="Navegación principal">
+
+                <a class="{{ 'active' if request.endpoint == 'dashboard' else '' }}" href="{{ url_for('dashboard') }}">
+                ▦
+                <span>Dashboard</span>
+            </a>
+
+
+                <a class="{{ 'active' if request.endpoint == 'monitor' else '' }}" href="{{ url_for('monitor') }}">
+                ◉
+                <span>Monitoreo</span>
+            </a>
+
+
+                <a class="{{ 'active' if request.endpoint == 'analytics' else '' }}" href="{{ url_for('analytics') }}">
+                ⌁
+                <span>Analítica inteligente</span>
+            </a>
+
+
+                <a class="{{ 'active' if request.endpoint == 'alerts' else '' }}" href="{{ url_for('alerts') }}">
+                ♧
+                <span>Centro de alertas</span>
+            </a>
+
+            </nav>
+
+
+            <!-- CONFIGURACIÓN -->
+
+            <div class="side-label">
+                SISTEMA
+            </div>
+
+            <nav aria-label="Configuración">
+
+                <a class="{{ 'active' if request.endpoint == 'settings' else '' }}" href="{{ url_for('settings') }}">
+                ⚙
+                <span>Configuración</span>
+            </a>
+
+            </nav>
+
+
+            <!-- ESTADO DEL SISTEMA -->
+
+            <div class="sidebar-bottom">
+
+                <div class="status-dot"></div>
+
+                <div>
+
+                    <b>
+                    Sistema operativo
+                </b>
+
+                    <small>
+                    Base de datos local activa
+                </small>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- ================================================= -->
+        <!-- CONTENIDO PRINCIPAL -->
+        <!-- ================================================= -->
+
+        <main class="main">
+
+
+            <!-- BARRA SUPERIOR -->
+
+            <header class="topbar">
+
+                <div>
+
+                    <span class="eyebrow">
+                    SENATI · PROYECTO TECNOLÓGICO
+                </span>
+
+                    <div class="top-title">
+
+                        {% block heading %} Centro de control {% endblock %}
+
+                    </div>
+
+                </div>
+
+
+                <div class="top-actions">
+
+                    <span class="live-pill">
+                    <i></i>
+                    SISTEMA ACTIVO
+                </span>
+
+
+                    <div class="user-chip">
+
+                        A
+
+                        <span>
+                        Administrador
+                    </span>
+
+                    </div>
+
+
+                    <a class="logout" href="{{ url_for('logout') }}">
+                    Salir
+                </a>
+
+                </div>
+
+            </header>
+
+
+            <!-- ================================================= -->
+            <!-- NOTIFICACIONES FLASH -->
+            <!-- ================================================= -->
+
+            <section class="notification-container" aria-live="polite" aria-atomic="true">
+
+                {% with messages = get_flashed_messages(with_categories=true) %} {% if messages %} {% for category, message in messages %}
+
+                <div class="flash {{ category }}" role="{% if category == 'error' %}alert{% else %}status{% endif %}" data-auto-dismiss="true">
+
+                    <span class="flash-icon">
+
+                                {% if category == 'success' %}
+                                    ✓
+                                {% elif category == 'error' %}
+                                    !
+                                {% else %}
+                                    i
+                                {% endif %}
+
+                            </span>
+
+
+                    <span class="flash-message">
+                                {{ message }}
+                            </span>
+
+
+                    <button type="button" class="flash-close" aria-label="Cerrar notificación">
+                                ×
+                            </button>
+
+                </div>
+
+                {% endfor %} {% endif %} {% endwith %}
+
+            </section>
+
+
+            <!-- ================================================= -->
+            <!-- CONTENIDO DE CADA PÁGINA -->
+            <!-- ================================================= -->
+
+            {% block content %} {% endblock %}
+
+
+            <!-- ================================================= -->
+            <!-- PIE DE PÁGINA -->
+            <!-- ================================================= -->
+
+            <footer>
+
+                THERMOGUARD AI
+
+                <span>·</span> Intelligent Environmental Monitoring
+
+                <span class="footer-right">
+                Versión académica 1.0
+            </span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- CONFIGURACIÓN GLOBAL -->
+    <!-- ================================================= -->
+
+
+    <script>
+        window.THERMOGUARD_LIMIT = Number("{{ limit | default(25, true) }}");
+    </script>
+
+
+    <!-- ================================================= -->
+    <!-- JAVASCRIPT PRINCIPAL -->
+    <!-- ================================================= -->
+
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+
+
+    <!-- SCRIPTS ESPECÍFICOS DE CADA PÁGINA -->
+
+    {% block scripts %} {% endblock %}
+
+
+    <!-- ================================================= -->
+    <!-- CONTROL DE NOTIFICACIONES -->
+    <!-- ================================================= -->
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+
+            const notifications = document.querySelectorAll(
+                ".flash[data-auto-dismiss='true']"
+            );
+
+            notifications.forEach(function(notification) {
+
+                const closeButton = notification.querySelector(
+                    ".flash-close"
+                );
+
+                function closeNotification() {
+
+                    if (!notification.isConnected) return;
+
+                    notification.classList.add("flash-hiding");
+
+                    setTimeout(function() {
+
+                        notification.remove();
+
+                    }, 350);
+
+                }
+
+                // Cerrar manualmente
+                if (closeButton) {
+
+                    closeButton.addEventListener(
+                        "click",
+                        closeNotification
+                    );
+
+                }
+
+                // Desaparecer automáticamente
+                setTimeout(function() {
+
+                    closeNotification();
+
+                }, 4000);
+
+            });
+
+        });
+    </script>
+
+</body>
+
+</html>
